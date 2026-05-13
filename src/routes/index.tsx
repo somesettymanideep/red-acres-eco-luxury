@@ -489,28 +489,38 @@ function InstagramSection() {
           </div>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-          {tiles.map((t, i) => (
-            <Reveal key={i} delay={i * 50}>
-              <a
-                href="#"
-                className={`group relative block overflow-hidden rounded-2xl shadow-soft ${
-                  i % 5 === 0 ? "aspect-[3/4]" : i % 4 === 0 ? "aspect-square" : "aspect-square"
-                }`}
-              >
-                <img
-                  src={t}
-                  alt=""
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-110"
-                />
-                <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-sandalwood/80 to-leaf-deep/70 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-                  <Instagram className="h-7 w-7 text-cream transition-transform duration-500 group-hover:scale-125" />
-                </div>
-              </a>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal>
+          <Carousel
+            opts={{ align: "start", loop: true }}
+            className="mt-12"
+          >
+            <CarouselContent className="-ml-4">
+              {tiles.map((t, i) => (
+                <CarouselItem
+                  key={i}
+                  className="pl-4 basis-[78%] sm:basis-1/2 md:basis-1/3 lg:basis-1/4 xl:basis-1/5"
+                >
+                  <a
+                    href="#"
+                    className="group relative block aspect-square overflow-hidden rounded-2xl shadow-soft"
+                  >
+                    <img
+                      src={t}
+                      alt="Instagram post"
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-sandalwood/80 to-leaf-deep/70 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                      <Instagram className="h-7 w-7 text-cream transition-transform duration-500 group-hover:scale-125" />
+                    </div>
+                  </a>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="left-2 sm:-left-4 bg-cream/90 text-sandalwood-deep border-gold/40 hover:bg-cream" />
+            <CarouselNext className="right-2 sm:-right-4 bg-cream/90 text-sandalwood-deep border-gold/40 hover:bg-cream" />
+          </Carousel>
+        </Reveal>
       </div>
     </section>
   );
