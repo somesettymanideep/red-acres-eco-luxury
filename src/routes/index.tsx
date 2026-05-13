@@ -20,6 +20,13 @@ import { Header } from "@/components/site/Header";
 import { Counter } from "@/components/site/Counter";
 import { Particles } from "@/components/site/Particles";
 import { Reveal } from "@/components/site/Reveal";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+} from "@/components/ui/carousel";
 
 import logo from "@/assets/red-acres-logo.jpeg";
 import heroImg from "@/assets/hero-farmland.jpg";
