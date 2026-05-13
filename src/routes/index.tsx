@@ -67,12 +67,6 @@ export const Route = createFileRoute("/")({
 });
 
 const projects = [
-  { name: "Anantapur Estate", district: "Anantapur, Andhra Pradesh", desc: "Sun-soaked plateau ideal for premium sandalwood growth.", img: p1 },
-  { name: "Chittoor Highlands", district: "Chittoor, Andhra Pradesh", desc: "Hill-side plots with natural irrigation and rich red soil.", img: p2 },
-  { name: "Kadapa Groves", district: "Kadapa, Andhra Pradesh", desc: "Heritage farmland blending tradition and modern care.", img: p3 },
-  { name: "Tumkur Valley", district: "Tumkur, Karnataka", desc: "Lush valley acreage with year-round freshwater streams.", img: p4 },
-  { name: "Hosur Greens", district: "Krishnagiri, Tamil Nadu", desc: "Climate-perfect zone for fast-maturing red sandalwood.", img: p5 },
-  { name: "Kolar Acres", district: "Kolar, Karnataka", desc: "Investment-grade plots near rapidly developing corridors.", img: p6 },
   { name: "Podili", district: "Prakasam, Andhra Pradesh", desc: "Phase 02 plantation with thriving young red sandalwood groves.", img: pPodili },
   { name: "Batchalakurapadu", district: "Prakasam, Andhra Pradesh", desc: "Phase 03 plantation set against scenic hills with rich red soil.", img: pBatch },
   { name: "Velugonda", district: "Prakasam, Andhra Pradesh", desc: "Phase 04 — 111 Acres Venture with thriving sandalwood rows.", img: pVelu },
