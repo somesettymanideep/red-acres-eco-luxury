@@ -38,6 +38,7 @@ import p3 from "@/assets/project-3.jpg";
 import p4 from "@/assets/project-4.jpg";
 import p5 from "@/assets/project-5.jpg";
 import p6 from "@/assets/project-6.jpg";
+import pPodili from "@/assets/project-podili.jpg";
 import pr1 from "@/assets/product-1.jpg";
 import pr2 from "@/assets/product-2.jpg";
 import pr3 from "@/assets/product-3.jpg";
@@ -67,6 +68,7 @@ const projects = [
   { name: "Tumkur Valley", district: "Tumkur, Karnataka", desc: "Lush valley acreage with year-round freshwater streams.", img: p4 },
   { name: "Hosur Greens", district: "Krishnagiri, Tamil Nadu", desc: "Climate-perfect zone for fast-maturing red sandalwood.", img: p5 },
   { name: "Kolar Acres", district: "Kolar, Karnataka", desc: "Investment-grade plots near rapidly developing corridors.", img: p6 },
+  { name: "Podili", district: "Prakasam, Andhra Pradesh", desc: "Phase 02 plantation with thriving young red sandalwood groves.", img: pPodili },
 ];
 
 const products = [
