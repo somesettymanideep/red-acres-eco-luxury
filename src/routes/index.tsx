@@ -20,6 +20,7 @@ import { Header } from "@/components/site/Header";
 import { Counter } from "@/components/site/Counter";
 import { Particles } from "@/components/site/Particles";
 import { Reveal } from "@/components/site/Reveal";
+import { FloatingActions } from "@/components/site/FloatingActions";
 import {
   Carousel,
   CarouselContent,
@@ -98,6 +99,7 @@ function Home() {
       <Videos />
       <InstagramSection />
       <Footer />
+      <FloatingActions whatsappNumber="919999999999" />
     </main>
   );
 }
