@@ -323,7 +323,7 @@ function CTASection() {
     <section className="relative isolate overflow-hidden py-32">
       <div className="absolute inset-0 -z-10">
         <img src={ctaImg} alt="" aria-hidden width={1920} height={1080} loading="lazy" className="h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-[linear-gradient(135deg,oklch(0.22_0.08_30/0.85),oklch(0.32_0.11_28/0.7)_50%,oklch(0.22_0.08_30/0.9))]" />
+        <div className="absolute inset-0 bg-black/45" />
         <div className="absolute -left-32 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full bg-[image:var(--gradient-sunrise)] opacity-30 blur-3xl animate-pulse-glow" />
         <div className="absolute -right-32 bottom-0 h-[24rem] w-[24rem] rounded-full bg-leaf opacity-25 blur-3xl" />
       </div>
