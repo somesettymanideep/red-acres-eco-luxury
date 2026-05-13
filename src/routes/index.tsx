@@ -40,6 +40,9 @@ import p5 from "@/assets/project-5.jpg";
 import p6 from "@/assets/project-6.jpg";
 import pPodili from "@/assets/project-podili.jpg";
 import pBatch from "@/assets/project-batchalakurapadu.jpg";
+import pVelu from "@/assets/project-velugonda.jpg";
+import pVinu from "@/assets/project-vinukonda.jpg";
+import pPeda from "@/assets/project-pedakonduru.jpg";
 import pr1 from "@/assets/product-1.jpg";
 import pr2 from "@/assets/product-2.jpg";
 import pr3 from "@/assets/product-3.jpg";
@@ -71,6 +74,9 @@ const projects = [
   { name: "Kolar Acres", district: "Kolar, Karnataka", desc: "Investment-grade plots near rapidly developing corridors.", img: p6 },
   { name: "Podili", district: "Prakasam, Andhra Pradesh", desc: "Phase 02 plantation with thriving young red sandalwood groves.", img: pPodili },
   { name: "Batchalakurapadu", district: "Prakasam, Andhra Pradesh", desc: "Phase 03 plantation set against scenic hills with rich red soil.", img: pBatch },
+  { name: "Velugonda", district: "Prakasam, Andhra Pradesh", desc: "Phase 04 — 111 Acres Venture with thriving sandalwood rows.", img: pVelu },
+  { name: "Vinukonda", district: "Palnadu, Andhra Pradesh", desc: "Phase 05 — 340 Acres Venture, our largest expansive estate.", img: pVinu },
+  { name: "Pedakonduru", district: "Nellore, Andhra Pradesh", desc: "Phase 06 — 115 Acres Venture with mature red sandalwood groves.", img: pPeda },
 ];
 
 const products = [
