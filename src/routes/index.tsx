@@ -14,6 +14,8 @@ import {
   Phone,
   ChevronRight,
   Sparkles,
+  ShoppingCart,
+  Star,
 } from "lucide-react";
 
 import { Header } from "@/components/site/Header";
@@ -44,10 +46,9 @@ import pBatch from "@/assets/project-batchalakurapadu.jpg";
 import pVelu from "@/assets/project-velugonda.jpg";
 import pVinu from "@/assets/project-vinukonda.jpg";
 import pPeda from "@/assets/project-pedakonduru.jpg";
-import pr1 from "@/assets/product-1.jpg";
-import pr2 from "@/assets/product-2.jpg";
-import pr3 from "@/assets/product-3.jpg";
-import pr4 from "@/assets/product-4.jpg";
+import prSoap from "@/assets/product-soap.jpg";
+import prTea from "@/assets/product-tea.jpg";
+import prMala from "@/assets/product-japamala.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -75,10 +76,36 @@ const projects = [
 ];
 
 const products = [
-  { name: "Hand-Carved Heirlooms", desc: "Artisanal red sandalwood carvings, sustainably harvested.", img: pr1 },
-  { name: "Pure Sandalwood Oil", desc: "Cold-pressed essential oil with deep aromatic warmth.", img: pr2 },
-  { name: "Ayurvedic Powder", desc: "Traditional powder for skincare and wellness rituals.", img: pr3 },
-  { name: "Sacred Mala Beads", desc: "Heirloom-quality prayer beads strung by hand.", img: pr4 },
+  {
+    name: "Red Sandal Soap",
+    desc: "Handcrafted bar with pure red sandalwood powder for radiant, soothed skin.",
+    img: prSoap,
+    price: 349,
+    mrp: 499,
+    rating: 4.8,
+    reviews: 214,
+    badge: "Bestseller",
+  },
+  {
+    name: "Red Sandal Tea",
+    desc: "Aromatic herbal infusion that calms the senses and supports natural wellness.",
+    img: prTea,
+    price: 599,
+    mrp: 799,
+    rating: 4.7,
+    reviews: 132,
+    badge: "New",
+  },
+  {
+    name: "Red Sandal Japamala",
+    desc: "108 hand-strung sacred beads from heartwood, finished with a silken tassel.",
+    img: prMala,
+    price: 1299,
+    mrp: 1799,
+    rating: 4.9,
+    reviews: 87,
+    badge: "Sacred",
+  },
 ];
 
 function Home() {
@@ -387,31 +414,62 @@ function Products() {
           </div>
         </Reveal>
 
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {products.map((p, i) => (
-            <Reveal key={p.name} delay={i * 80}>
-              <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-card shadow-soft transition-all duration-500 hover:-translate-y-2 hover:shadow-elevated">
-                <div className="relative overflow-hidden bg-secondary">
-                  <img
-                    src={p.img}
-                    alt={p.name}
-                    width={1024}
-                    height={1024}
-                    loading="lazy"
-                    className="aspect-square w-full object-cover transition-transform duration-[1.2s] group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-sandalwood-deep/40 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <h3 className="font-display text-xl text-sandalwood-deep">{p.name}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{p.desc}</p>
-                  <button className="mt-5 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-sandalwood transition-colors hover:text-sandalwood-deep">
-                    Explore <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </button>
-                </div>
-              </article>
-            </Reveal>
-          ))}
+        <div className="mt-16 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          {products.map((p, i) => {
+            const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+            return (
+              <Reveal key={p.name} delay={i * 80}>
+                <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-card shadow-soft transition-all duration-500 hover:-translate-y-2 hover:shadow-elevated">
+                  <div className="relative overflow-hidden bg-secondary">
+                    <img
+                      src={p.img}
+                      alt={p.name}
+                      width={1024}
+                      height={1024}
+                      loading="lazy"
+                      className="aspect-square w-full object-cover transition-transform duration-[1.2s] group-hover:scale-110"
+                    />
+                    <span className="absolute left-4 top-4 rounded-full bg-[image:var(--gradient-sunrise)] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-cream shadow-soft">
+                      {p.badge}
+                    </span>
+                    <span className="absolute right-4 top-4 rounded-full bg-leaf-deep px-2.5 py-1 text-[11px] font-bold text-cream shadow-soft">
+                      -{off}%
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <div className="flex items-center gap-1.5 text-xs text-earth/80">
+                      <Star className="h-3.5 w-3.5 fill-gold text-gold" />
+                      <span className="font-semibold text-sandalwood-deep">{p.rating}</span>
+                      <span className="text-muted-foreground">({p.reviews})</span>
+                    </div>
+                    <h3 className="mt-2 font-display text-xl text-sandalwood-deep">{p.name}</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">{p.desc}</p>
+                    <div className="mt-4 flex items-baseline gap-2">
+                      <span className="font-display text-2xl font-medium text-sandalwood-deep">
+                        ₹{p.price.toLocaleString("en-IN")}
+                      </span>
+                      <span className="text-sm text-muted-foreground line-through">
+                        ₹{p.mrp.toLocaleString("en-IN")}
+                      </span>
+                    </div>
+                    <div className="mt-5 flex flex-1 items-end gap-3">
+                      <button className="group/btn inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[image:var(--gradient-sunrise)] px-4 py-2.5 text-sm font-semibold text-cream shadow-glow transition-transform hover:-translate-y-0.5">
+                        <ShoppingCart className="h-4 w-4" />
+                        Add to Cart
+                      </button>
+                      <button
+                        aria-label="Buy Now"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-full border border-border bg-background px-4 py-2.5 text-sm font-semibold text-sandalwood-deep transition-all hover:border-sandalwood hover:text-sandalwood"
+                      >
+                        Buy
+                        <ChevronRight className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>
