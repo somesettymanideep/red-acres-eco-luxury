@@ -546,7 +546,7 @@ function Videos() {
 
 /* ---------------- INSTAGRAM ---------------- */
 function InstagramSection() {
-  const tiles = [p1, pr1, p3, pr3, p5, pr2, p4, pr4, p6];
+  const tiles = [p1, prSoap, p3, prMala, p5, prTea, p4, prSoap, p6];
   return (
     <section id="gallery" className="relative py-28">
       <div className="mx-auto max-w-7xl px-6">
