@@ -20,6 +20,13 @@ import { Header } from "@/components/site/Header";
 import { Counter } from "@/components/site/Counter";
 import { Particles } from "@/components/site/Particles";
 import { Reveal } from "@/components/site/Reveal";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+} from "@/components/ui/carousel";
 
 import logo from "@/assets/red-acres-logo.jpeg";
 import heroImg from "@/assets/hero-farmland.jpg";
@@ -323,7 +330,7 @@ function CTASection() {
     <section className="relative isolate overflow-hidden py-32">
       <div className="absolute inset-0 -z-10">
         <img src={ctaImg} alt="" aria-hidden width={1920} height={1080} loading="lazy" className="h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-[linear-gradient(135deg,oklch(0.22_0.08_30/0.85),oklch(0.32_0.11_28/0.7)_50%,oklch(0.22_0.08_30/0.9))]" />
+        <div className="absolute inset-0 bg-black/45" />
         <div className="absolute -left-32 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full bg-[image:var(--gradient-sunrise)] opacity-30 blur-3xl animate-pulse-glow" />
         <div className="absolute -right-32 bottom-0 h-[24rem] w-[24rem] rounded-full bg-leaf opacity-25 blur-3xl" />
       </div>
@@ -489,28 +496,38 @@ function InstagramSection() {
           </div>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-          {tiles.map((t, i) => (
-            <Reveal key={i} delay={i * 50}>
-              <a
-                href="#"
-                className={`group relative block overflow-hidden rounded-2xl shadow-soft ${
-                  i % 5 === 0 ? "aspect-[3/4]" : i % 4 === 0 ? "aspect-square" : "aspect-square"
-                }`}
-              >
-                <img
-                  src={t}
-                  alt=""
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-110"
-                />
-                <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-sandalwood/80 to-leaf-deep/70 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-                  <Instagram className="h-7 w-7 text-cream transition-transform duration-500 group-hover:scale-125" />
-                </div>
-              </a>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal>
+          <Carousel
+            opts={{ align: "start", loop: true }}
+            className="mt-12"
+          >
+            <CarouselContent className="-ml-4">
+              {tiles.map((t, i) => (
+                <CarouselItem
+                  key={i}
+                  className="pl-4 basis-[78%] sm:basis-1/2 md:basis-1/3 lg:basis-1/4 xl:basis-1/5"
+                >
+                  <a
+                    href="#"
+                    className="group relative block aspect-square overflow-hidden rounded-2xl shadow-soft"
+                  >
+                    <img
+                      src={t}
+                      alt="Instagram post"
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-sandalwood/80 to-leaf-deep/70 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                      <Instagram className="h-7 w-7 text-cream transition-transform duration-500 group-hover:scale-125" />
+                    </div>
+                  </a>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="left-2 sm:-left-4 bg-cream/90 text-sandalwood-deep border-gold/40 hover:bg-cream" />
+            <CarouselNext className="right-2 sm:-right-4 bg-cream/90 text-sandalwood-deep border-gold/40 hover:bg-cream" />
+          </Carousel>
+        </Reveal>
       </div>
     </section>
   );
