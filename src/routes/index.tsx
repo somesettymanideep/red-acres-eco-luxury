@@ -33,7 +33,7 @@ import {
 
 import logo from "@/assets/red-acres-logo.jpeg";
 import heroImg from "@/assets/hero-farmland.jpg";
-import aboutImg from "@/assets/sunlit-redwood-plantation.png.asset.json";
+import aboutImg from "@/assets/sunlit-redwood-plantation.png";
 import ctaImg from "@/assets/cta-bg.jpg";
 import p1 from "@/assets/project-1.jpg";
 import p2 from "@/assets/project-2.jpg";
@@ -235,7 +235,7 @@ function About() {
           <div className="relative">
             <div className="gradient-border overflow-hidden rounded-[2rem] shadow-elevated">
               <img
-                src={aboutImg.url}
+                src={aboutImg}
                 alt="Sunlit plantation rows beside rich red sandalwood logs"
                 width={1086}
                 height={1448}
