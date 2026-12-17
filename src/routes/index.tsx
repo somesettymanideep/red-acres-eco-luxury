@@ -33,7 +33,7 @@ import {
 
 import logo from "@/assets/red-acres-logo.jpeg";
 import heroImg from "@/assets/hero-farmland.jpg";
-import aboutImg from "@/assets/about-farmland.jpg";
+import aboutImg from "@/assets/sunlit-redwood-plantation.png.asset.json";
 import ctaImg from "@/assets/cta-bg.jpg";
 import p1 from "@/assets/project-1.jpg";
 import p2 from "@/assets/project-2.jpg";
@@ -235,10 +235,10 @@ function About() {
           <div className="relative">
             <div className="gradient-border overflow-hidden rounded-[2rem] shadow-elevated">
               <img
-                src={aboutImg}
-                alt="Hands resting on the bark of a red sandalwood tree"
-                width={1280}
-                height={1536}
+                src={aboutImg.url}
+                alt="Sunlit plantation rows beside rich red sandalwood logs"
+                width={1086}
+                height={1448}
                 loading="lazy"
                 className="aspect-[4/5] w-full object-cover transition-transform duration-[1.2s] hover:scale-105"
               />
